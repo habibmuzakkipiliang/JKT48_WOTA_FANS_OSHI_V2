@@ -53,7 +53,9 @@
 
     <!-- 5. PENYEMBUNYIAN INTEGRASI DAN FORMAT LOGIS -->
     <meta name="format-detection" content="telephone=no">
-    <meta name="theme-color" content="#e20613">
+    <!-- Warna UI browser OTOMATIS mengikuti tema Terang/Gelap sistem -->
+    <meta name="theme-color" content="#fafbfc" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#0d0d0d" media="(prefers-color-scheme: dark)">
 
 
     <!--VERIFIKASI GOOGLE WEB MASTER-->
@@ -69,9 +71,11 @@
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <!-- =====================================================
-         CSS VARIABEL & THEME TOGGLE (MURNI CSS, TANPA JS!)
-         :root = Light Mode default
-         #theme-toggle:checked ~ = Dark Mode ketika checkbox ON
+         THEME OTOMATIS + TOGGLE MANUAL (MURNI CSS, TANPA JS!)
+         - Default : tema OTOMATIS mengikuti pengaturan sistem
+                     (prefers-color-scheme: Terang / Gelap).
+         - Tombol toggle (ikon matahari/bulan) tetap ada untuk
+           ganti tema secara MANUAL dan selalu berfungsi.
          ===================================================== -->
 
     <link rel="stylesheet" href="style_css_1.css">
@@ -82,7 +86,8 @@
      Supaya ~ sibling selector bisa mengontrol SEMUA elemen
      ======================================================= -->
 <body>
-    <!-- PETUNJUK: Checkbox INI yang mengontrol Dark/Light Mode (klik ikon matahari/bulan) -->
+    <!-- PETUNJUK: Cek-box INI yang mengontrol tema (klik ikon matahari/bulan).
+         Tema otomatis mengikuti sistem; setiap klik toggle menukar Terang <-> Gelap. -->
     <input type="checkbox" id="theme-toggle">
 
     <!-- ===== 1. NAVBAR (Menu Navigasi) ===== -->
@@ -108,10 +113,10 @@
 
                 <!-- Kanan: Tombol Toggle Tema -->
                 <!-- PETUNJUK: Klik tombol ini untuk ganti Dark/Light Mode -->
-                <label for="theme-toggle" class="theme-label" title="Ganti Tema">
-                    <!-- Ikon Matahari (Light Mode) -->
+                <label for="theme-toggle" class="theme-label" title="Ganti Tema (otomatis ikut sistem)">
+                    <!-- Ikon Matahari = tema sedang TERANG -->
                     <svg class="icon-sun" viewBox="0 0 24 24"><path d="M12 7c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5zM2 13h2c.55 0 1-.45 1-1s-.45-1-1-1H2c-.55 0-1 .45-1 1s.45 1 1 1zm18 0h2c.55 0 1-.45 1-1s-.45-1-1-1h-2c-.55 0-1 .45-1 1s.45 1 1 1zM11 2v2c0 .55.45 1 1 1s1-.45 1-1V2c0-.55-.45-1-1-1s-1 .45-1 1zm0 18v2c0 .55.45 1 1 1s1-.45 1-1v-2c0-.55-.45-1-1-1s-1 .45-1 1zM5.99 4.58a.996.996 0 00-1.41 0 .996.996 0 000 1.41l1.06 1.06c.39.39 1.03.39 1.41 0 .38-.39.39-1.03 0-1.41L5.99 4.58zm12.37 12.37a.996.996 0 00-1.41 0 .996.996 0 000 1.41l1.06 1.06c.39.39 1.03.39 1.41 0 .38-.39.39-1.03 0-1.41l-1.06-1.06zm1.06-10.96a.996.996 0 000-1.41.996.996 0 00-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41.39.38 1.03.39 1.41 0l1.06-1.06zM7.05 18.36a.996.996 0 000-1.41.996.996 0 00-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41.39.38 1.03.39 1.41 0l1.06-1.06z"/></svg>
-                    <!-- Ikon Bulan (Dark Mode) -->
+                    <!-- Ikon Bulan = tema sedang GELAP -->
                     <svg class="icon-moon" viewBox="0 0 24 24"><path d="M12 3a9 9 0 109 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 01-4.4 2.26 5.403 5.403 0 01-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"/></svg>
                 </label>
             </div>
