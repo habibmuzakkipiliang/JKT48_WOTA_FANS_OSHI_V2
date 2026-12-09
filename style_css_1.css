@@ -30,7 +30,15 @@
         }
 
         /* ===== VARIABEL WARNA DARK MODE (AKTIF KETIKA CHECKBOX DICENTANG) ===== */
-        #theme-toggle:checked ~ * {
+        /* PERBAIKAN BUG THEME:
+           Selektor lama "#theme-toggle:checked ~ *" hanya menjangkau elemen SIBLING
+           (nav, section, footer) dan TIDAK menjangkau <body>. Akibatnya di Dark Mode,
+           background <body> tetap putih sehingga section Biodata & Project (yang
+           tidak punya background sendiri) tampak putih terang.
+           Solusi: tambahkan :root:has(...) supaya variabel Dark Mode diterapkan
+           ke <html>/<body> dan otomatis diwariskan ke seluruh elemen. */
+        #theme-toggle:checked ~ *,
+        :root:has(#theme-toggle:checked) {
             /* PETUNJUK: Ubah kode hex di bawah untuk ganti warna Dark Mode */
             --bg-primary: #0d0d0d;
             --bg-secondary: #171717;
@@ -63,12 +71,30 @@
         /* ===== GLOBAL STYLING ===== */
         * { margin: 0; padding: 0; box-sizing: border-box; }
 
+        /* Root <html> ikut berubah warna agar area overscroll / celah tidak putih */
+        html {
+            background-color: var(--bg-primary);
+            -webkit-text-size-adjust: 100%;
+            scroll-behavior: smooth;
+        }
+
         body {
             font-family: 'Plus Jakarta Sans', 'Poppins', sans-serif;
             background-color: var(--bg-primary);
             color: var(--text-primary);
             transition: background-color 0.5s ease, color 0.5s ease;
             overflow-x: hidden;
+            overflow-wrap: break-word;
+        }
+
+        /* Agar gambar tidak pernah melebihi lebar layar (anti overflow di mobile) */
+        img {
+            max-width: 100%;
+        }
+
+        /* Navbar sticky tidak menutupi judul section saat klik menu anchor */
+        section {
+            scroll-margin-top: 90px;
         }
 
         h1, h2, h3, h4, h5, h6 {
@@ -89,7 +115,12 @@
         }
 
         a {
+            color: var(--accent-red);
             transition: color 0.3s ease;
+        }
+
+        a:hover {
+            color: var(--accent-red-hover);
         }
 
         .text-muted {
@@ -372,8 +403,9 @@
 
         .hero-image-ring {
             position: relative;
-            width: 360px;
-            height: 360px;
+            /* Ukuran ring menyesuaikan lebar layar secara mulus (min 230px, maks 360px) */
+            width: clamp(230px, 34vw, 360px);
+            height: clamp(230px, 34vw, 360px);
             max-width: 100%;
         }
 
@@ -651,6 +683,16 @@
             margin-bottom: 4px;
         }
 
+        /* Nama oshi memakai warna teks utama agar mudah dibaca, merah saat hover */
+        .oshi-name a {
+            color: var(--text-primary);
+            text-decoration: none;
+        }
+
+        .oshi-name a:hover {
+            color: var(--accent-red);
+        }
+
         .oshi-role {
             color: var(--accent-red);
             font-size: 0.78rem;
@@ -813,26 +855,39 @@
             50% { transform: scale(1.2); }
         }
 
-        /* ===== RESPONSIVE BREAKPOINT (Mobile) ===== */
+        /* ===== RESPONSIVE BREAKPOINT (Tablet & Mobile) ===== */
         @media (max-width: 991px) {
             .hero-section { padding: 50px 0 70px; min-height: auto; }
-            .hero-image-ring { width: 280px; height: 280px; margin: 40px auto 0; }
+            .hero-image-ring { margin: 40px auto 0; }  /* ukuran mengikuti clamp() */
             .hero-cta-group { justify-content: flex-start; }
             .section-padding { padding: 60px 0; }
-            .hero-stat-wrap { gap: 24px; }
+            .hero-stat-wrap { gap: 20px 34px; }
             .stat-num { font-size: 1.6rem; }
+            section { scroll-margin-top: 130px; }  /* navbar mobile 2 baris lebih tinggi */
         }
 
         @media (max-width: 768px) {
+            .section-padding { padding: 48px 0; }
             .biodata-card { padding: 24px; }
             .project-card { padding: 28px 24px; }
+            .section-title { font-size: clamp(1.6rem, 6vw, 2.1rem); }
+            .hero-stat-wrap { justify-content: flex-start; }
         }
 
         @media (max-width: 576px) {
+            .hero-section { padding: 40px 0 56px; }
             .hero-name { font-size: 2rem; }
+            .hero-bio { font-size: 0.95rem; }
             .btn-primary-custom, .btn-secondary-custom { width: 100%; justify-content: center; }
-            .hero-image-ring { width: 240px; height: 240px; }
-            .hero-stat-wrap { flex-direction: column; gap: 16px; }
+            .hero-stat-wrap { gap: 16px 26px; }
+            .stat-num { font-size: 1.5rem; }
+            .section-tag { font-size: 0.75rem; }
+            .project-card { padding: 24px 20px; border-radius: 22px; }
+        }
+
+        /* Layar sangat kecil: oshi jadi 1 kolom agar tidak sempit */
+        @media (max-width: 400px) {
+            .oshi-section .col-6 { flex: 0 0 100%; width: 100%; max-width: 100%; }
         }
 
         /* Scrollbar kustom */
