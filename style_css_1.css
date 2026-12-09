@@ -29,43 +29,92 @@
             --chip-text: #b80510;
         }
 
-        /* ===== VARIABEL WARNA DARK MODE (AKTIF KETIKA CHECKBOX DICENTANG) ===== */
-        /* PERBAIKAN BUG THEME:
-           Selektor lama "#theme-toggle:checked ~ *" hanya menjangkau elemen SIBLING
-           (nav, section, footer) dan TIDAK menjangkau <body>. Akibatnya di Dark Mode,
-           background <body> tetap putih sehingga section Biodata & Project (yang
-           tidak punya background sendiri) tampak putih terang.
-           Solusi: tambahkan :root:has(...) supaya variabel Dark Mode diterapkan
-           ke <html>/<body> dan otomatis diwariskan ke seluruh elemen. */
-        #theme-toggle:checked ~ *,
-        :root:has(#theme-toggle:checked) {
-            /* PETUNJUK: Ubah kode hex di bawah untuk ganti warna Dark Mode */
-            --bg-primary: #0d0d0d;
-            --bg-secondary: #171717;
-            --bg-tertiary: #1f1f1f;
-            --bg-card: #1a1a1a;
-            --text-primary: #f8f9fa;
-            --text-secondary: #d1d5db;
-            --text-muted: #a0a8b0;
-            --border-color: rgba(255,255,255,0.12);
-            --accent-red: #ff3344;       /* Merah Neon JKT48 */
-            --accent-red-hover: #e60017;
-            --accent-gold: #e0e0e0;      /* Perak / Silver cerah */
-            --accent-gold-hover: #bdbdbd;
-            --shadow-card: 0 4px 24px rgba(0,0,0,0.5);
-            --shadow-card-hover: 0 12px 40px rgba(255,51,68,0.25);
-            --glass-bg: rgba(26,26,26,0.75);
-            --glass-border: rgba(255,255,255,0.12);
-            --navbar-bg: rgba(13,13,13,0.88);
-            --gradient-hero: linear-gradient(135deg, #1a0505 0%, #0d0d0d 50%, #121212 100%);
-            --status-main-bg: #ff3344;
-            --status-main-text: #ffffff;
-            --status-regular-bg: #e0e0e0;
-            --status-regular-text: #121212;
-            --status-trainee-bg: #39ff14;
-            --status-trainee-text: #0d0d0d;
-            --chip-bg: rgba(255,51,68,0.2);
-            --chip-text: #ff6b7a;
+        /* ===========================================================
+           THEME OTOMATIS (IKUT SISTEM) + TOGGLE MANUAL — MURNI CSS, TANPA JS
+           -----------------------------------------------------------
+           • OTOMATIS : tema mengikuti pengaturan Terang/Gelap di sistem
+                        operasi / browser pengguna lewat media query
+                        "prefers-color-scheme".
+           • MANUAL   : tombol toggle (ikon matahari/bulan) di navbar tetap
+                        berfungsi. Karena CSS murni tidak bisa menyimpan
+                        pilihan, tombol bekerja sebagai "kebalikan tema
+                        sistem" (invert). Hasilnya SETIAP KLIK selalu
+                        menukar Terang <-> Gelap:
+                          - Sistem TERANG + toggle ON  => GELAP
+                          - Sistem GELAP  + toggle ON  => TERANG
+           Variabel Dark Mode di bawah dipakai pada DUA kondisi yang sama:
+             1) sistem Gelap  & toggle OFF  (otomatis), dan
+             2) sistem Terang & toggle ON   (manual / invert).
+           :root:has(...) dipakai agar variabel ikut diterapkan ke <html>/<body>
+           sehingga seluruh section (Biodata, Project, Footer) ikut berubah.
+           =========================================================== */
+
+        /* --- DARK MODE OTOMATIS: sistem Gelap & toggle belum ditekan --- */
+        @media (prefers-color-scheme: dark) {
+            :root:not(:has(#theme-toggle:checked)) {
+                /* PETUNJUK: Ubah kode hex di bawah untuk ganti warna Dark Mode */
+                --bg-primary: #0d0d0d;
+                --bg-secondary: #171717;
+                --bg-tertiary: #1f1f1f;
+                --bg-card: #1a1a1a;
+                --text-primary: #f8f9fa;
+                --text-secondary: #d1d5db;
+                --text-muted: #a0a8b0;
+                --border-color: rgba(255,255,255,0.12);
+                --accent-red: #ff3344;       /* Merah Neon JKT48 */
+                --accent-red-hover: #e60017;
+                --accent-gold: #e0e0e0;      /* Perak / Silver cerah */
+                --accent-gold-hover: #bdbdbd;
+                --shadow-card: 0 4px 24px rgba(0,0,0,0.5);
+                --shadow-card-hover: 0 12px 40px rgba(255,51,68,0.25);
+                --glass-bg: rgba(26,26,26,0.75);
+                --glass-border: rgba(255,255,255,0.12);
+                --navbar-bg: rgba(13,13,13,0.88);
+                --gradient-hero: linear-gradient(135deg, #1a0505 0%, #0d0d0d 50%, #121212 100%);
+                --status-main-bg: #ff3344;
+                --status-main-text: #ffffff;
+                --status-regular-bg: #e0e0e0;
+                --status-regular-text: #121212;
+                --status-trainee-bg: #39ff14;
+                --status-trainee-text: #0d0d0d;
+                --chip-bg: rgba(255,51,68,0.2);
+                --chip-text: #ff6b7a;
+                color-scheme: dark;   /* UI bawaan browser ikut gelap */
+            }
+        }
+
+        /* --- DARK MODE MANUAL (INVERT): sistem Terang & toggle ditekan --- */
+        /* Nilai variabel SAMA dengan Dark Mode Otomatis di atas (mudah dirawat) */
+        @media (prefers-color-scheme: light) {
+            :root:has(#theme-toggle:checked) {
+                --bg-primary: #0d0d0d;
+                --bg-secondary: #171717;
+                --bg-tertiary: #1f1f1f;
+                --bg-card: #1a1a1a;
+                --text-primary: #f8f9fa;
+                --text-secondary: #d1d5db;
+                --text-muted: #a0a8b0;
+                --border-color: rgba(255,255,255,0.12);
+                --accent-red: #ff3344;
+                --accent-red-hover: #e60017;
+                --accent-gold: #e0e0e0;
+                --accent-gold-hover: #bdbdbd;
+                --shadow-card: 0 4px 24px rgba(0,0,0,0.5);
+                --shadow-card-hover: 0 12px 40px rgba(255,51,68,0.25);
+                --glass-bg: rgba(26,26,26,0.75);
+                --glass-border: rgba(255,255,255,0.12);
+                --navbar-bg: rgba(13,13,13,0.88);
+                --gradient-hero: linear-gradient(135deg, #1a0505 0%, #0d0d0d 50%, #121212 100%);
+                --status-main-bg: #ff3344;
+                --status-main-text: #ffffff;
+                --status-regular-bg: #e0e0e0;
+                --status-regular-text: #121212;
+                --status-trainee-bg: #39ff14;
+                --status-trainee-text: #0d0d0d;
+                --chip-bg: rgba(255,51,68,0.2);
+                --chip-text: #ff6b7a;
+                color-scheme: dark;   /* UI bawaan browser ikut gelap */
+            }
         }
 
         /* ===== GLOBAL STYLING ===== */
@@ -183,7 +232,7 @@
             box-shadow: 0 0 0 3px var(--chip-bg);
         }
 
-        /* Ikon matahari (tampil saat Light Mode = checkbox BELUM dicentang) */
+        /* Ikon matahari (tampil saat tema yang SEDANG aktif adalah TERANG) */
         .theme-label .icon-sun {
             display: block;
             width: 20px;
@@ -191,7 +240,7 @@
             fill: var(--accent-gold);
         }
 
-        /* Ikon bulan (tampil saat Dark Mode = checkbox SUDAH dicentang) */
+        /* Ikon bulan (tampil saat tema yang SEDANG aktif adalah GELAP) */
         .theme-label .icon-moon {
             display: none;
             width: 20px;
@@ -199,8 +248,17 @@
             fill: var(--accent-gold);
         }
 
-        #theme-toggle:checked ~ nav .theme-label .icon-sun { display: none; }
-        #theme-toggle:checked ~ nav .theme-label .icon-moon { display: block; }
+        /* Sinkronkan ikon dengan tema yang sedang aktif (otomatis + manual).
+           Aturan ikut logika tema: sistem Gelap & toggle OFF => bulan,
+           dan sistem Terang & toggle ON => bulan. */
+        @media (prefers-color-scheme: dark) {
+            #theme-toggle:not(:checked) ~ nav .theme-label .icon-sun { display: none; }
+            #theme-toggle:not(:checked) ~ nav .theme-label .icon-moon { display: block; }
+        }
+        @media (prefers-color-scheme: light) {
+            #theme-toggle:checked ~ nav .theme-label .icon-sun { display: none; }
+            #theme-toggle:checked ~ nav .theme-label .icon-moon { display: block; }
+        }
 
         /* ===== NAVBAR ===== */
         .navbar-custom {
@@ -212,10 +270,6 @@
             top: 0;
             z-index: 999;
             transition: background-color 0.5s ease;
-        }
-
-        #theme-toggle:checked ~ .navbar-custom {
-            background-color: var(--navbar-bg);
         }
 
         .logo-hm {
